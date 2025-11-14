@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ISRT Protocol Generator</title>
+
+<style>
+    /* ---------- DARK THEME ---------- */
+    body {
+        background: #0d0d0d;
+        color: white;
+        font-family: Arial, sans-serif;
+        padding: 40px;
+        max-width: 600px;
+        margin: auto;
+    }
+
+    label {
+        display: block;
+        margin-top: 20px;
+        font-size: 18px;
+        font-weight: bold;
+    }
+
+    input, select, button {
+        width: 100%;
+        padding: 12px;
+        margin-top: 8px;
+        border-radius: 8px;
+        border: none;
+        font-size: 16px;
+        background: #1e1e1e;
+        color: white;
+    }
+
+    button {
+        margin-top: 25px;
+        background: linear-gradient(90deg, #00eaff, #ff0099, #00ff6a);
+        background-size: 300% 300%;
+        color: black;
+        font-weight: bold;
+        cursor: pointer;
+        animation: buttonGlow 5s infinite linear;
+    }
+
+    @keyframes buttonGlow {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+
+    #output {
+        margin-top: 35px;
+        padding: 20px;
+        background: #1a1a1a;
+        border-radius: 10px;
+        font-size: 20px;
+        white-space: pre-line;
+    }
+
+    /* ---------- RGB OUTLINE TITLE ---------- */
+    h1 {
+        text-align: center;
+        font-size: 35px;
+        margin-bottom: 40px;
+        position: relative;
+        display: inline-block;
+        left: 50%;
+        transform: translateX(-50%);
+        padding: 10px 25px;
+        border-radius: 12px;
+        border: 3px solid transparent;
+        animation: rgbBorder 5s infinite linear;
+    }
+
+    @keyframes rgbBorder {
+        0% { box-shadow: 0 0 10px #ff0000; border-color: #ff0000; }
+        25% { box-shadow: 0 0 10px #00ff00; border-color: #00ff00; }
+        50% { box-shadow: 0 0 10px #0000ff; border-color: #0000ff; }
+        75% { box-shadow: 0 0 10px #ff00ff; border-color: #ff00ff; }
+        100% { box-shadow: 0 0 10px #ff0000; border-color: #ff0000; }
+    }
+
+    /* ---------- FOOTER ---------- */
+    footer {
+        margin-top: 40px;
+        text-align: center;
+        color: #bbbbbb;
+        font-size: 14px;
+    }
+</style>
+
+</head>
+<body>
+
+<h1>ISRT Protocol Generator</h1>
+
+<label>Name:</label>
+<input type="text" id="name" placeholder="Enter your name">
+
+<label>Batch Number:</label>
+<input type="text" id="batch" placeholder="Enter batch">
+
+<label>Select (Bhai/Apu):</label>
+<select id="relation">
+    <option value="Bhai">Bhai</option>
+    <option value="Apu">Apu</option>
+</select>
+
+<button onclick="generateText()">Generate Protocol</button>
+
+<div id="output"></div>
+
+<footer>Created by Protocol FanClub</footer>
+
+<script>
+function generateText() {
+    const name = document.getElementById("name").value;
+    const batch = document.getElementById("batch").value;
+    const relation = document.getElementById("relation").value;
+
+    const text =
+`Assalamu alaikum ${relation},
+I am ${name} from ISRT Batch ${batch}.`;
+
+    document.getElementById("output").innerText = text;
+}
+</script>
+
+</body>
+</html>
